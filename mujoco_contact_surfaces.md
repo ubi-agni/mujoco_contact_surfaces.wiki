@@ -31,6 +31,8 @@ For example these custom parameters are used in the [box_on_box example](https:/
   <!-- All custom parameters related to contact surfaces have the prefix cs:: -->
   <text name="cs::HydroelasticContactRepresentation" data="kPolygon"/>
   <numeric name="cs::VisualizeSurfaces" data="1"/>
+  <!-- If cs::ApplyContactSurfaceForces is 0 Contact Surfaces are only computed for tactile sensors and standard mujoco contacts are used to compute physics -->
+    <numeric name="cs::ApplyContactSurfaceForces" data="1"/>
   <!-- Contact properties for each geom: hydroelasticModulus, dissipation, resolutionHint, staticFriction, dynamicFriction.
   A rigid object has hydroelasticModulus of 0 and dissipation of 1. 
   A soft box with a resolution hint of 0 uses a resolution automatically computed by drake. -->
@@ -44,4 +46,6 @@ For more information about these parameters see the table below. The contact par
 |-----------|-------------|
 | `cs::HydroelasticContactRepresentation` | The type of mesh used to compute the contact surfaces. Available options are `kPolygon` and `kTriangle`. |
 | `cs::VisualizeSurfaces` | If set to 1 the constact surface mesh will be visualized. Red areas in the mesh indicate high pressure; blue areas indicate low pressure. |
-| `cs::<geomName>` | Every geom that should be considered for hydroelastic contact should be listed here. The given numeric values represent contact properties for this geom: hydroelasticModulus, dissipation, resolutionHint, staticFriction, dynamicFriction.  A rigid object has hydroelasticModulus of 0 and dissipation of 1. A soft box with a resolution hint of 0 uses a resolution automatically computed by drake. |
+| `cs::ApplyContactSurfaceForces` | If set to 0 contact surfaces are only used for tactile sensors. Standard mujoco contacts are used to compute physics. |
+| `cs::<geomName>` | Every geom that sho
+uld be considered for hydroelastic contact should be listed here. The given numeric values represent contact properties for this geom: hydroelasticModulus, dissipation, resolutionHint, staticFriction, dynamicFriction.  A rigid object has hydroelasticModulus of 0 and dissipation of 1. A soft box with a resolution hint of 0 uses a resolution automatically computed by drake. |
