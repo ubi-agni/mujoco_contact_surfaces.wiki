@@ -32,7 +32,7 @@ For example these custom parameters are used in the [box_on_box example](https:/
   <text name="cs::HydroelasticContactRepresentation" data="kPolygon"/>
   <numeric name="cs::VisualizeSurfaces" data="1"/>
   <!-- If cs::ApplyContactSurfaceForces is 0 Contact Surfaces are only computed for tactile sensors and standard mujoco contacts are used to compute physics -->
-    <numeric name="cs::ApplyContactSurfaceForces" data="1"/>
+  <numeric name="cs::ApplyContactSurfaceForces" data="1"/>
   <!-- Contact properties for each geom: hydroelasticModulus, dissipation, resolutionHint, staticFriction, dynamicFriction.
   A rigid object has hydroelasticModulus of 0 and dissipation of 1. 
   A soft box with a resolution hint of 0 uses a resolution automatically computed by drake. -->
